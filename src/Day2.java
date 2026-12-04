@@ -8,13 +8,13 @@ import java.util.Scanner;
 public class Day2 {
     static File waypoints = new File("waypoints");
 
-    HashMap<Character, Integer> waypointCoordinates = new HashMap<Character, Integer>();
+    static HashMap<Character, Integer> waypointCoordinates = new HashMap<Character, Integer>();
 
     //position is like a looping number line with each letter in roygbv assigned a coordinate in its order r = 0, 0 = 1, ...etc
-    int distanceTraveled = 0;
-    int currentPosition = 0;
+    static int distanceTraveled = 0;
+    static int currentPosition = 0;
 
-    void main()
+    static void main()
     {
 
 
@@ -40,7 +40,7 @@ public class Day2 {
     }
 
     //finds then sets the distance between each point
-    void findRawDistance(String instructions){
+    static void findRawDistance(String instructions){
        distanceTraveled = 0;
 
         for (int i = 0; i < instructions.length(); i++) {
@@ -51,7 +51,7 @@ public class Day2 {
         System.out.println(distanceTraveled);
     }
 
-    void findOptimalDistance(String instructions){
+    static void findOptimalDistance(String instructions){
         int[] hasLetter = new int[6];
 
         for (int i = 0; i < instructions.length(); i++) {
@@ -76,7 +76,7 @@ public class Day2 {
         System.out.println("optimal distance:" + distanceTraveled);
     }
 
-    int waypointDistance(int nextPosition){
+    static int waypointDistance(int nextPosition){
         int distance = nextPosition - currentPosition;
         if (distance <= 0){distance += 6;}
         return distance;
